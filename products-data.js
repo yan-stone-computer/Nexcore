@@ -92,8 +92,8 @@
             ],
             iconSvg: '<svg width="30" height="30" viewBox="0 0 28 28" fill="none"><rect x="2" y="4" width="18" height="22" rx="3" fill="#7e57c2" opacity="0.9"/><rect x="6" y="0" width="18" height="22" rx="3" fill="#9575cd"/><line x1="10" y1="6" x2="20" y2="6" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="10" x2="18" y2="10" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="14" x2="16" y2="14" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>',
             iconImg: '',
-            site: 'https://yan-stone-computer.github.io/polarisnote-web/',
-            repo: 'https://github.com/yan-stone-computer/PolarisNote'
+            site: 'https://yan-stone-computer.github.io/Polarisnote/',
+            repo: 'https://github.com/yan-stone-computer/Polarisnote'
         },
         {
             num: '05',

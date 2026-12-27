@@ -38,7 +38,7 @@
 | 01 | 启核工作台 NexcoreWork | 本地智能体工作台 | https://yan-stone-computer.github.io/nexcorework-site/ |
 | 02 | 启核图策 NexcoreGraph | 家庭资源智能管家 | https://yan-stone-computer.github.io/NexcoreGraph-Official/ |
 | 03 | 鼓令 Drum Tide | 4v4 节庆彩墨竞技 | https://yan-stone-computer.github.io/guling-drum-tide/ |
-| 04 | 天枢便签 PolarisNote | 桌面（Qt 6 / C++） | https://yan-stone-computer.github.io/polarisnote-web/ |
+| 04 | 天枢便签 PolarisNote | 桌面（Qt 6 / C++） | https://yan-stone-computer.github.io/Polarisnote/ |
 | 05 | 陈汉升 ChenHanshen | 安卓（Kotlin） | https://yan-stone-computer.github.io/awesome-chenhansheng-skill/ |
 
 > 陈汉升的官网、APK 下载与 45 维技能库已合并到 [awesome-chenhansheng-skill](https://github.com/yan-stone-computer/awesome-chenhansheng-skill) 仓库统一托管；原 `awesome-chenhansheng-app` 仓库仅保留跳转页（旧官网地址自动跳到新官网）。
