@@ -100,8 +100,8 @@
             name: '陈汉升',
             en: 'ChenHanshen',
             tag: '角色对话',
-            lead: '把《我真没想重生啊》里的陈汉升装进手机。',
-            desc: '原生安卓 AI 角色扮演应用。角色话术与性格设定基于原著构建，支持人格对话、多引擎发图识图与本地离线 OCR 兜底，也能继续生成图片、检索剧情知识；密钥与聊天记录只存本机。',
+            lead: '把《我真没想重生啊》里的陈汉升装进手机——官网与安卓安装包在技能仓库一站获取。',
+            desc: '原生安卓 AI 角色扮演应用。角色话术与性格设定基于原著构建，支持人格对话、多引擎发图识图与本地离线 OCR 兜底，也能继续生成图片、检索剧情知识；密钥与聊天记录只存本机。官网、APK 下载与 45 维技能库现统一托管在 awesome-chenhansheng-skill 仓库。',
             features: ['人格对话', '多引擎识图与本地 OCR', 'AI 生图', '1000+ 章剧情知识库', '会话记忆'],
             meta: [
                 { k: '平台', v: 'Android 8.0+' },
@@ -111,8 +111,8 @@
             ],
             iconSvg: '',
             iconImg: 'assets/chenhansheng-cover.jpg',
-            site: 'https://yan-stone-computer.github.io/awesome-chenhansheng-app/',
-            repo: 'https://github.com/yan-stone-computer/awesome-chenhansheng-app'
+            site: 'https://yan-stone-computer.github.io/awesome-chenhansheng-skill/',
+            repo: 'https://github.com/yan-stone-computer/awesome-chenhansheng-skill'
         }
     ];
 })(window);
