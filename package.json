@@ -1,0 +1,8 @@
+{
+  "name": "nexcore-site",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node scripts/test_article_loader.js"
+  }
+}

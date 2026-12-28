@@ -23,9 +23,9 @@ const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 const CASES = [
-    { mode: 'md404',      expect: 12, note: '预览环境：清单 200、正文 404，整面书架仍渲染全部文章' },
-    { mode: 'md200',      expect: 12, note: '正常静态服务器：清单 200、正文 200，整面书架渲染全部文章' },
-    { mode: 'noManifest', expect: 12, note: '清单也拿不到（file:// 直接打开），兜底书架渲染全部文章' },
+    { mode: 'md404',      expect: 12, note: '预览环境：清单 200、正文 404，文章列表仍渲染全部文章' },
+    { mode: 'md200',      expect: 12, note: '正常静态服务器：清单 200、正文 200，文章列表渲染全部文章' },
+    { mode: 'noManifest', expect: 12, note: '清单也拿不到（file:// 直接打开），兜底列表渲染全部文章' },
     { mode: 'legacy404',  expect: 0, legacy: true, note: '反向用例：退回修复前的窄降级逻辑' }
 ];
 
@@ -110,7 +110,7 @@ function runCase(c) {
         }
 
         try {
-            for (const f of ['articles/offline.js', 'directions-data.js', 'products-data.js']) {
+            for (const f of ['articles/offline.js', 'products-data.js']) {
                 vm.runInContext(read(f), ctx, { filename: f });
             }
             vm.runInContext(code, ctx, { filename: 'script.js' });
@@ -125,7 +125,7 @@ function runCase(c) {
                 ...c,
                 manifestHits,
                 mdHits,
-                rendered: (html.match(/class="article book-slot"/g) || []).length,
+                rendered: (html.match(/class="article"/g) || []).length,
                 countText: elements.articleCount ? elements.articleCount.textContent : '',
                 hasEmptyState: /art-empty/.test(html)
             });

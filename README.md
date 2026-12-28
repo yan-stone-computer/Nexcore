@@ -1,155 +1,24 @@
-<div align="center">
+# 启核 Nexcore 品牌官网
 
-<img src="assets/logo-mark.png" width="112" alt="启核 Nexcore 标识" />
+这是一个可以直接部署到 GitHub Pages 子路径的静态站点。双击 index.html 即可在本地预览，无需构建步骤。网站本身不依赖 CDN。
 
-# 启核 · Nexcore
+## 内容维护
 
-**下一代智能内核 — Next Core**
+- products-data.js 保存产品入口、图标、用途和截图说明。设有 screen 的产品同时出现在精选区和界面预览区，其他作品在「全部产品」中展开。repo 填写 yan-stone-computer 名下的仓库名。
+- 产品卡牌与界面预览联动。选择卡牌切换预览，再点一次翻面。左右按钮、方向键和手机横滑都可以切换产品，系统开启减少动态效果时直接显示翻面结果。
+- NexCode 沿用原工作台的官网地址。界面预览采用该官网使用的 NexcoreWork 2.5.9 截图。智贸法桥使用 WorkBuddy 分享地址，重新发布后如链接有变，请同步更新产品清单与 index.html 的 noscript 内容。
+- experience.js 中的 projects 维护独立开源项目。页面不请求 GitHub API。
+- articles 目录保存文章与离线包。修改 Markdown 后，核对 scripts/build_articles.py 的 ARTICLES，再运行 `python scripts/build_articles.py`。有新增架构图时，同步检查 script.js 的 ARTICLE_DIAGRAMS。
+- script.js 管理文章搜索和阅读。直接打开本地文件时使用 articles/offline.js，HTTP 环境优先读取清单和各篇 Markdown，缺失时从离线包补齐。
 
-团队官网源码 · 纯静态 / 零依赖 / 零构建
+## 检查
 
-</div>
+运行 `npm test` 检查文章正文缺失、正常加载、清单缺失和反向用例。测试只使用 Node 内置模块。
 
----
+浏览器检查使用本机 Edge 和 playwright-core。安装该测试依赖后在本目录运行 `node scripts/check_site.cjs`。测试覆盖桌面和手机、深色主题、菜单、产品切换、图片放大、搜索、文章阅读和键盘返回。截图保存在 .taste-skill 目录。
 
-## 关于
+## 素材与依赖
 
-启核（Nexcore），寓意 Next Core，代表下一代智能内核。团队由软件工程方向学生组成，
-专注大模型 Agent、RAG 检索增强、算法建模与软件系统开发。
+品牌标志沿用原官网。草地首图根据标志生成。产品图标与预览来自启核的各产品站、项目截图和智贸法桥公开入口。Public Sans 字体嵌入 assets/font.css，许可见 assets/OFL.txt。
 
-我们以严谨的数理思维构建智能系统，聚焦任务自动化调度、数据推理与工程落地，
-致力于将前沿 AI 技术转化为可验证、可交付的完整项目。
-
-## 团队技术方向
-
-| 编号 | 方向 | 关注点 |
-|---|---|---|
-| 01 | 大模型 Agent 系统 | 任务编排、工具调用、状态管理、失败回滚 |
-| 02 | RAG 检索增强 | 混合召回、重排序、引用溯源、知识库工程 |
-| 03 | 算法建模与数值求解 | 数学规划、启发式搜索、数值迭代、灵敏度分析 |
-| 04 | 软件系统开发 | 接口契约、测试与日志、部署交付 |
-
-技术方向是团队能力背景，不再单独占用官网页面的章节。
-
-## 产品矩阵
-
-| 编号 | 产品 | 形态 | 官网 |
-|---|---|---|---|
-| 01 | 启核工作台 NexcoreWork | 本地智能体工作台 | https://yan-stone-computer.github.io/nexcorework-site/ |
-| 02 | 启核图策 NexcoreGraph | 家庭资源智能管家 | https://yan-stone-computer.github.io/NexcoreGraph-Official/ |
-| 03 | 鼓令 Drum Tide | 4v4 节庆彩墨竞技 | https://yan-stone-computer.github.io/guling-drum-tide/ |
-| 04 | 天枢便签 PolarisNote | 桌面（Qt 6 / C++） | https://yan-stone-computer.github.io/Polarisnote/ |
-| 05 | 陈汉升 ChenHanshen | 安卓（Kotlin） | https://yan-stone-computer.github.io/awesome-chenhansheng-skill/ |
-
-> 陈汉升的官网、APK 下载与 45 维技能库已合并到 [awesome-chenhansheng-skill](https://github.com/yan-stone-computer/awesome-chenhansheng-skill) 仓库统一托管；原 `awesome-chenhansheng-app` 仓库仅保留跳转页（旧官网地址自动跳到新官网）。
-
-产品清单同样是数据驱动的：修改 `products-data.js` 即可，产品索引、统计数字与
-页脚产品链接会自动同步。产品图标默认取 `iconSvg`；留空则回退到 `iconImg`，
-对应 `assets/` 下的图片。
-
-## 目录结构
-
-```text
-.
-├── index.html               # 单页入口（封面 / 关于 / 产品 / 方法 / 文章 / 联系）
-├── styles.css               # 设计系统：明暗主题、Apple 式留白与产品画廊
-├── experience.js            # 首屏产品卡片、拖动、翻转、滚动形变与主题切换
-├── script.js                # 交互：产品渲染、文章系统、版面动效
-├── products-data.js         # 产品数据（唯一需要维护的产品清单）
-├── articles/
-│   ├── index.json           # 内置文章清单（http 环境由前端 fetch）
-│   ├── offline.js           # 同上内容的内联副本（file:// 直接打开时兜底，自动生成）
-│   ├── examples/            # 文章配套示例代码
-│   └── *.md                 # 文章正文（Markdown）
-├── scripts/
-│   ├── build_articles.py    # 重建 articles/index.json 与 articles/offline.js
-│   ├── test_article_loader.js  # 文章加载兜底的回归测试（纯 Node，无需浏览器）
-│   └── extract_logo.py      # 从原始品牌图抽取透明底标识（可复现）
-└── assets/
-    ├── logo-mark.png        # 品牌标识（透明底，含破壳幼芽）— 报头 / 封面 / 页脚
-    ├── logo-seed.png        # 方形图标（种子主体，适用于 App 图标等方形场景）
-    ├── favicon.png
-    ├── nexcoregraph-icon.png # 启核图策产品图标
-    ├── guling-icon.webp      # 鼓令产品图标
-    ├── nexcorework-icon.svg  # 启核工作台产品图标
-    ├── chenhansheng-cover.jpg  # 陈汉升产品图标
-    ├── group-qr.jpg         # 交流群二维码（联系区）
-    ├── polaris-main.png     # 天枢便签主界面截图
-    └── vendor/              # marked（Markdown 解析）与 DOMPurify（XSS 过滤）
-```
-
-## 本地运行
-
-**直接双击 `index.html` 即可**：版面、文章列表、投稿表单全部可用
-（浏览器在 `file://` 下会拒绝 `fetch`，此时前端自动改用 `articles/offline.js` 的
-内联数据，所以双击也不会出现「暂无文章」）。
-
-> 兜底是两层：单篇文章正文取不到时用内联副本顶上；若整份清单一篇都没能加载成功，
-> 则整体切换到 `articles/offline.js`。因此「清单在、正文 404」也不会再把列表变空。
-
-改动 `script.js` 的文章加载逻辑后，建议跑一遍回归测试：
-
-```bash
-node scripts/test_article_loader.js
-```
-
-它会在 Node 沙箱里跑真实的 `script.js`，覆盖四种场景：正文 404、正文 200、清单 404，
-以及一个**反向用例**（把代码退回修复前的写法，必须能复现出「0 篇 + 空状态」）。
-反向用例是为了防止测试本身失效——如果哪天它不再复现旧 bug，就说明这条测试已经失去意义了。
-
-如需更接近线上的环境，任选其一：
-
-```bash
-# Python
-python -m http.server 8080
-
-# Node.js
-npx serve .
-
-# 或 VS Code / Cursor 的 Live Server 插件
-```
-
-随后访问 `http://localhost:8080`。
-
-> 新增或修改文章后，运行 `python scripts/build_articles.py` 重新生成
-> `articles/index.json` 与 `articles/offline.js`，两份清单需要保持同步。
-
-## 设计说明
-
-版面采用 Apple Design Language 的产品画廊方向：
-
-1. **首屏聚焦** —— 左侧标题，右侧五张产品卡片以弧形叠放，保留充足留白。
-2. **连续形变** —— 滚动进度驱动同一组卡片展开为阶梯错位排列。
-3. **卡片交互** —— 可以拖动、翻转、悬停倾斜，也可用侧边按钮和键盘轮换。
-4. **文章书架** —— 全部文章放进整面多层书柜，长标题可排两列；取书后显示完整标题、简介与架构图。
-5. **双主题** —— 顶栏按钮以圆形转场切换明暗主题，选择保存在本地。
-6. **克制动效** —— 位移和透明度优先，并完整遵循 `prefers-reduced-motion`。
-
-响应式断点为 `1180 / 980 / 760 / 420 px`，正文与控件使用系统字体栈，
-无需外部字体或前端构建步骤。
-
-## 部署
-
-这是纯静态站点，可直接托管在任意静态空间：
-
-**GitHub Pages** — 推送仓库后，`Settings → Pages → Source` 选择
-`Deploy from a branch → main → / (root)`。
-
-**其他** — Netlify / Vercel / Cloudflare Pages 直接拖拽目录即可，
-无需构建命令与输出目录配置。
-
-## License
-
-基于 [MIT License](./LICENSE) 开源。
-
----
-
-<div align="center">
-
-**启核 · Nexcore**
-
-以严谨的数理思维，构建可交付的智能系统
-
-© 2026 启核 Nexcore
-
-</div>
+交互动效使用 GSAP 3.14.2，遵循 [GSAP 标准许可](https://gsap.com/standard-license/)。文章解析沿用原站的 marked 和 DOMPurify。第三方库保留各自的版权声明。
