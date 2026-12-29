@@ -13,10 +13,11 @@
     try { document.documentElement.dataset.theme = localStorage.getItem('nexcore-theme') || 'light' } catch {}
   </script>
   <link rel="stylesheet" href="assets/font.css">
-  <link rel="stylesheet" href="styles.css?v=deck1">
+  <link rel="preload" href="assets/sky.webp" as="image">
+  <link rel="stylesheet" href="styles.css?v=fan3">
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="products-data.js?v=deck1"></script>
-  <script defer src="experience.js?v=deck1"></script>
+  <script defer src="experience.js?v=fan3"></script>
   <script defer src="assets/vendor/marked.min.js"></script>
   <script defer src="assets/vendor/purify.min.js"></script>
   <script defer src="articles/offline.js"></script>
@@ -53,14 +54,59 @@
   </header>
   <main>
     <section class="hero">
-      <div class="landscape"><img src="assets/meadow.webp" fetchpriority="high" alt="草地上方悬浮着启核标志，一颗长出嫩芽的玻璃种子"></div>
-      <div class="wrap">
+      <div class="landscape"><img src="assets/sky.webp" fetchpriority="high" alt=""></div>
+      <button type="button" id="motion" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l12-8Z"/></svg>
+      </button>
+      <div class="wrap hero-layout">
+       <div class="intro">
         <h1 class="ts-title">让 <span>AI</span> 融入日常</h1>
         <p>启核 Nexcore 专注于 AI 应用与开源工具。<br>帮你处理文件、整理笔记、管理家中物品。</p>
         <div class="actions">
           <a class="ts-button" href="#products"><span>探索产品</span><svg><use href="#down"/></svg></a>
           <a class="secondary" href="https://github.com/yan-stone-computer" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a>
         </div>
+       </div>
+       <div class="stage" id="stage">
+        <span class="dew"></span><span class="dew"></span><span class="dew"></span>
+        <span class="dew"></span><span class="dew"></span>
+        <button type="button" class="seed" id="seed" aria-label="点击启核种子，重新发牌" title="点我重新发牌" aria-controls="choices">
+          <span class="seed-float">
+            <svg viewBox="1078 44 480 644" aria-hidden="true" class="seed-art">
+              <defs>
+                <clipPath id="shell">
+                  <path d="M1251 215 Q1290 237 1344 293 L1325 331 1360 304 1371 268 Q1411 255 1452 234 C1531 300 1570 410 1539 511 C1507 614 1399 695 1278 674 C1152 654 1071 543 1087 410 C1098 328 1162 252 1251 215Z"/>
+                  <path d="M1257 216 Q1296 204 1328 205 Q1336 211 1330 219 Q1288 222 1271 229Z M1385 213 Q1413 220 1444 234 L1432 240 Q1404 230 1383 227Z"/>
+                </clipPath>
+                <clipPath id="sprout">
+                  <path d="M1331 278 Q1335 239 1368 161 Q1277 148 1280 70 Q1382 75 1376 154 Q1433 34 1542 56 Q1525 159 1396 161 Q1358 225 1350 298Z"/>
+                </clipPath>
+                <radialGradient id="reflection">
+                  <stop stop-color="white" stop-opacity=".62"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g class="leaves" clip-path="url(#sprout)">
+                <image href="assets/meadow.webp" width="1840" height="855"/>
+              </g>
+              <g clip-path="url(#shell)">
+                <image href="assets/meadow.webp" width="1840" height="855"/>
+                <ellipse id="sheen" cx="1200" cy="341" rx="120" ry="148" fill="url(#reflection)"/>
+              </g>
+            </svg>
+          </span>
+        </button>
+        <div id="hand" hidden>
+          <div class="choices" id="choices" role="group" aria-label="产品手牌" aria-describedby="deckHelp"></div>
+          <span id="deckHelp" class="sr-only">点选抽牌，再点翻面。拖动或用左右键切换产品。</span>
+          <div class="deck-controls">
+            <button id="prevCard" type="button" aria-label="上一张卡牌">←</button>
+            <a id="seeCard" href="#productDeck"></a>
+            <button id="nextCard" type="button" aria-label="下一张卡牌">→</button>
+          </div>
+          <p class="sr-only" id="cardStatus" role="status"></p>
+        </div>
+       </div>
       </div>
     </section>
 
@@ -73,19 +119,8 @@
       <noscript><a href="https://yan-stone-computer.github.io/nexcorework-site/">NexCode</a> · <a href="https://yan-stone-computer.github.io/NexcoreGraph-Official/">启核图策</a> · <a href="https://yan-stone-computer.github.io/Polarisnote/">天枢便签</a> · <a href="https://77fa6aa8149d4485809da3b3928ad065.app.workbuddy.host/?sharecode=XOPJX7F652#/pages/index/index">智贸法桥</a></noscript>
     </section>
 
-    <section class="wrap showcase" aria-labelledby="deckTitle" id="productDeck" hidden>
-      <div class="deck-header">
-        <div>
-          <h2 id="deckTitle">产品卡牌</h2>
-          <p id="deckHelp">点选看预览，再点翻面。</p>
-        </div>
-        <div class="deck-controls" aria-label="浏览产品">
-          <button id="prevCard" type="button" aria-label="上一张卡牌">←</button>
-          <button id="nextCard" type="button" aria-label="下一张卡牌">→</button>
-        </div>
-      </div>
-      <div class="choices" id="choices" role="group" aria-label="切换产品预览" aria-describedby="deckHelp"></div>
-      <p class="sr-only" id="cardStatus" role="status"></p>
+    <section class="wrap showcase" aria-label="产品界面" id="productDeck" hidden>
+      <div id="previewSwitch" role="group" aria-label="切换产品预览"></div>
       <div id="preview" aria-live="polite"></div>
     </section>
 

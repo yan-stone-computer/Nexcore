@@ -7,8 +7,9 @@
   const products = window.PRODUCTS_DATA;
   const featured = products.filter(item => item.screen);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  root.dataset.motion = reduced.matches ? 'off' : 'on';
   function enter(targets, options = {}) {
-    if (window.gsap && !reduced.matches) {
+    if (window.gsap && root.dataset.motion === 'on') {
       gsap.from(targets, { y: 12, opacity: 0, duration: .45, ease: 'power3.out',
         clearProps: 'transform,opacity', ...options });
     }
@@ -115,14 +116,20 @@
   const preview = byId('preview');
   const cardStatus = byId('cardStatus');
   const deck = byId('productDeck');
+  const previewSwitch = byId('previewSwitch');
+  const seed = byId('seed');
+  const stage = byId('stage');
+  const suits = ['♠','♥','♣','♦'];
   let activeCard = -1;
-  choices.innerHTML = featured.map(item => `
+  previewSwitch.innerHTML = featured.map(item => `<button aria-controls="preview">${item.name}</button>`).join('');
+  choices.innerHTML = featured.map((item, index) => `
     <button class="deck-card" type="button" aria-label="${item.name}" aria-controls="preview">
       <span class="deck-faces" aria-hidden="true">
         <span class="deck-face deck-front">
+          <span class="suit">${suits[index % suits.length]}</span>
           <img src="assets/${item.icon}" alt="" draggable="false">
           <span class="deck-name">${item.name}</span>
-          <span class="deck-tag">${item.tag}</span>
+          <span class="suit">${suits[index % suits.length]}</span>
         </span>
         <span class="deck-face deck-back">
           <span class="deck-tag">${item.name}</span>
@@ -132,6 +139,7 @@
       </span>
     </button>`).join('');
   const cards = [...choices.children];
+  const switches = [...previewSwitch.children];
   function selectProduct(index) {
     const item = featured[index];
     if (!item || index === activeCard) return;
@@ -139,8 +147,10 @@
     cards.forEach((button, i) => {
       button.classList.remove('is-flipped');
       button.setAttribute('aria-pressed', String(i === index));
+      switches[i].setAttribute('aria-pressed', String(i === index));
     });
-    cardStatus.textContent = '';
+    byId('seeCard').textContent = `了解 ${item.name}`;
+    cardStatus.textContent = item.name;
     preview.innerHTML = `
       <div class="description">
         <h2>${item.title}</h2>
@@ -156,6 +166,10 @@
     enter(preview.children, {stagger: .06});
   }
   cards.forEach((button, i) => {
+    switches[i].onclick = () => selectProduct(i);
+    const slot = (i + 1) % cards.length - (cards.length - 1) / 2;
+    button.style.setProperty('--slot', slot);
+    button.style.setProperty('--drop', Math.pow(slot, 2));
     button.onclick = () => {
       if (i !== activeCard) {
         selectProduct(i);
@@ -178,22 +192,49 @@
     event.preventDefault();
     cycleCards(event.key === 'ArrowLeft' ? -1 : 1, true, from);
   });
-  let gestureStart;
-  choices.addEventListener('touchstart', event => {
-    gestureStart = event.touches.length === 1 ? event.touches[0] : null;
-  }, { passive: true });
-  choices.addEventListener('touchend', event => {
-    if (!gestureStart) return;
-    const end = event.changedTouches[0];
-    const dx = end.clientX - gestureStart.clientX;
-    const dy = end.clientY - gestureStart.clientY;
-    gestureStart = null;
-    if (Math.abs(dx) < 46 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    event.preventDefault();
-    cycleCards(dx < 0 ? 1 : -1);
-  }, { passive: false });
-  choices.addEventListener('touchcancel', () => { gestureStart = null; });
+  let drag;
+  let suppressClick = false;
+  choices.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressClick = false;
+    const target = event.target.closest('.deck-card') || choices;
+    target.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  choices.addEventListener('pointermove', event => {
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x;
+    if (!suppressClick) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(event.clientY - drag.y)) return;
+      choices.classList.add('dragging');
+      suppressClick = true;
+    }
+    if (root.dataset.motion === 'on') {
+      const shift = Math.tanh(dx / 160);
+      choices.style.transform = `translateX(${shift * 9}%) rotate(${shift * 9}deg)`;
+    }
+  });
+  function finishDrag(event) {
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x;
+    drag = null;
+    choices.classList.remove('dragging');
+    choices.style.removeProperty('transform');
+    if (event.type === 'pointerup' && suppressClick && Math.abs(dx) >= 36) {
+      cycleCards(dx < 0 ? 1 : -1);
+    }
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    choices.addEventListener(type, finishDrag);
+  }
+  choices.addEventListener('click', event => {
+    if (suppressClick && event.detail) event.stopPropagation();
+    suppressClick = false;
+  }, true);
+
+  seed.onclick = () => cycleCards(1);
   if (cards.length) {
+    byId('hand').hidden = false;
     deck.hidden = false;
     selectProduct(0);
   }
@@ -237,11 +278,56 @@
   };
 
   if (!window.gsap) return;
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.timeline({defaults: {ease: 'power3.out', clearProps: 'transform,opacity'}})
+  const motion = byId('motion');
+  let animations;
+  function setMotion(enabled, initial = false) {
+    root.dataset.motion = enabled ? 'on' : 'off';
+    motion.title = enabled ? '关闭页面动效' : '开启页面动效';
+    motion.setAttribute('aria-label', motion.title);
+    animations?.revert();
+    animations = enabled ? gsap.context(() => animate(initial)) : null;
+  }
+  function animate(initial) {
+    if (initial) gsap.timeline({defaults: {ease: 'power3.out', clearProps: 'transform,opacity'}})
       .from('.landscape img', {scale: 1.045, duration: 1.35})
-      .from('.hero .wrap > *', {y: 18, opacity: 0, stagger: .08, duration: .7}, 0)
+      .from('.intro > *', {y: 18, opacity: 0, stagger: .08, duration: .7}, 0)
       .from('#featured > *', {y: 12, opacity: 0, stagger: .05, duration: .48}, .22);
+    const leaves = seed.querySelector('.leaves');
+    const drops = [...stage.querySelectorAll('.dew')];
+    const idle = gsap.timeline({repeat: -1, yoyo: true, defaults:{ease:'sine.inOut'}});
+    idle.to('.seed-float', {yPercent:-5, rotation:3, duration:2.25}, 0)
+        .to(leaves, {rotation:-5, svgOrigin:'1342 283', duration:2.25}, 0)
+        .to(drops, {yPercent:i => i % 2 ? 56 : -55, duration:2.25}, 0);
+    const visibility = new IntersectionObserver(([entry]) => idle.paused(!entry.isIntersecting));
+    visibility.observe(stage);
+    const deal = gsap.timeline({paused:true})
+      .to(cards, {'--spread':0, duration:.23, stagger:.025, ease:'power2.in'})
+      .to('.seed-art', {scale:.89, rotation:-8, duration:.2}, 0)
+      .to('.seed-art', {scale:1, rotation:0, duration:.72, ease:'elastic.out(1.1,0.42)'}, .2)
+      .to(drops, {scale:1.36, duration:.29, yoyo:true, repeat:1}, .17)
+      .to(cards, {'--spread':1, duration:.72, stagger:.065, ease:'back.out(1.35)'}, .32);
+    deal.pause(.32);
+    const start = gsap.delayedCall(.18, () => deal.play());
+    seed.onclick = () => {
+      start.kill();
+      cycleCards(1);
+      deal.restart();
+    };
+    function track(event) {
+      const bounds = seed.getBoundingClientRect();
+      const x = gsap.utils.clamp(-1,1,(event.clientX - bounds.left) / bounds.width * 2 - 1);
+      const y = gsap.utils.clamp(-1,1,(event.clientY - bounds.top) / bounds.height * 2 - 1);
+      gsap.to(seed, {xPercent:x*6, yPercent:y*3, rotation:x*7, scale:seed.contains(event.target) ? 1.06 : 1, duration:.45, overwrite:'auto'});
+      gsap.to('#sheen', {x:100+x*133, y:60+y*124, duration:.3, overwrite:'auto'});
+      gsap.to(drops, {x:i => -x*(9+i*5), y:i => -y*(6+i*4), duration:.65, overwrite:'auto'});
+    }
+    function rest() {
+      gsap.to(seed, {xPercent:0, yPercent:0, rotation:0, scale:1, duration:.8, ease:'elastic.out(1,.55)', overwrite:'auto'});
+      gsap.to([byId('sheen'), ...drops], {x:0, y:0, duration:.7, overwrite:'auto'});
+    }
+    stage.addEventListener('pointermove', track);
+    stage.addEventListener('pointerleave', rest);
+    stage.addEventListener('pointercancel', rest);
     const observer = new IntersectionObserver(entries => {
       entries.forEach(({target, isIntersecting}) => {
         if (!isIntersecting) return;
@@ -250,6 +336,19 @@
       });
     });
     document.querySelectorAll('.showcase, .split > div, .explain, #articles .heading').forEach(el => observer.observe(el));
-    return () => observer.disconnect();
-  });
+    return () => {
+      observer.disconnect();
+      visibility.disconnect();
+      stage.removeEventListener('pointermove', track);
+      stage.removeEventListener('pointerleave', rest);
+      stage.removeEventListener('pointercancel', rest);
+      seed.onclick = () => cycleCards(1);
+      gsap.killTweensOf([seed, byId('sheen'), ...drops]);
+      gsap.set([seed, byId('sheen'), ...drops], {clearProps:'transform'});
+    };
+  }
+  motion.hidden = false;
+  motion.onclick = () => setMotion(root.dataset.motion === 'off');
+  reduced.addEventListener('change', () => setMotion(!reduced.matches));
+  setMotion(!reduced.matches, true);
 })();
