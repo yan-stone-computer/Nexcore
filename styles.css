@@ -149,6 +149,7 @@ nav [aria-current]::after { content:""; position:absolute; height:3px; width:18p
 #preview .actions { margin-top:32px; gap:24px }
 #preview .ts-button { font-size:15px; padding:0 20px; height:46px }
 #preview figure img { width:100%; aspect-ratio:1.46; object-fit:contain; border-radius:12px; background:white; box-shadow:0 12px 38px #1c364e14 }
+#preview figure img.wide { aspect-ratio:2 }
 #preview figure img.portrait { width:auto; height:clamp(300px,29vw,440px); margin:auto; aspect-ratio:auto }
 figcaption { margin-top:14px; color:var(--muted); text-align:center; font-size:13px }
 .tinted { background:var(--soft) }

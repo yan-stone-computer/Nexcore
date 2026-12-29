@@ -161,7 +161,7 @@
         </div>
       </div>
       <figure><img src="assets/${item.screen}" alt="${item.alt}" loading="lazy"><figcaption>${item.note}</figcaption></figure>`;
-    if (item.screen === 'trade-screen.webp') preview.querySelector('img').classList.add('portrait');
+    if (item.screen === 'graph-screen.webp' || item.screen === 'trade-screen.webp') preview.querySelector('img').classList.add('wide');
     enableZoom(preview.querySelector("img"));
     enter(preview.children, {stagger: .06});
   }

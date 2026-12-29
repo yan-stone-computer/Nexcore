@@ -3,15 +3,15 @@ window.PRODUCTS_DATA = [
   {
     name: 'NexCode', tag: '本地智能体工作台', icon: 'nexcode.svg',
     site: 'https://yan-stone-computer.github.io/nexcorework-site/', repo: 'Nexcode',
-    screen: 'work.webp', alt: 'NexcoreWork 桌面工作台的任务规划界面',
+    screen: 'work.webp', alt: 'NexCode 桌面端 v3.0.0：对话工作台与右侧检视栏',
     title: '交给 AI 的任务，进度看得见。',
     desc: '在电脑上指定工作目录，让智能体拆解任务、调用工具、生成文件。随时查看执行记录，核对它改了什么。',
-    note: '原名 NexcoreWork · 图为 2.5.9 版'
+    note: 'NexCode · 桌面端 v3.0.0（原名 NexcoreWork）'
   },
   {
     name: '启核图策', tag: '家庭资源智能管家', icon: 'graph.webp',
     site: 'https://yan-stone-computer.github.io/NexcoreGraph-Official/', repo: 'NexcoreGraph',
-    screen: 'graph-screen.webp', alt: '启核图策家庭库存与今日待办',
+    screen: 'graph-screen.webp', alt: '启核图策 Web 端 AI 工作台：小核、今日待办与全屋资源',
     title: '打开冰箱前，先看看哪些食材快到期。',
     desc: '拍照记录物品、存放位置和保质期。家人可以一起查库存，按临期提醒安排晚餐和采购。',
     note: 'NexcoreGraph · Web 端'
@@ -27,10 +27,10 @@ window.PRODUCTS_DATA = [
   {
     name: '智贸法桥', tag: '跨境电商合规助手', icon: 'trade.png',
     site: 'https://77fa6aa8149d4485809da3b3928ad065.app.workbuddy.host/?sharecode=XOPJX7F652#/pages/index/index',
-    screen: 'trade-screen.webp', alt: '智贸法桥移动端的登录与游客浏览入口',
+    screen: 'trade-screen.webp', alt: '智贸法桥网页版首页：可核验的合规工作流与智能法律问答',
     title: '做东盟跨境电商，先查清规则。',
     desc: '从法规检索、合同审查到证据封签和专家复核，在一个工作台里跟进。AI 辅助判断，关键事项仍需律师复核。',
-    note: '东盟跨境电商合规工作台 · 移动网页'
+    note: '东盟跨境电商合规工作台 · 网页版'
   },
   {
     name: '陈汉升', tag: 'AI 角色对话', icon: 'chenhansheng-cover.jpg',
